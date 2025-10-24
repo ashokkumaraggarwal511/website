@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aggarwal Khad Store — Main Bazaar, Saila Khurd</title>
+  <meta name="description" content="Aggarwal Khad Store — Ultratech Cement, Iron Bars, White Cement & Construction Materials. Order via WhatsApp: 9888323223" />
+  <link rel="icon" href="Ultratech.png" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+
+  <style>
+    :root{
+  --accent: #F9EE2F;      /* UltraTech yellow for buttons, headings */
+  --accent-2: #FFF89C;    /* lighter yellow for highlights / chips */
+  --muted: #333333;       /* dark gray text instead of black for readability */
+  --bg: #fffdf2;           /* very light yellow background */
+  --card: #ffffff;         /* card background */
+  --glass: rgba(255, 255, 255, 0.6);
+}
+
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#f2fbf2 0%, #f6fbf6 100%);
+      color:#1f2937;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.45));
+      border-bottom:1px solid rgba(34,34,34,0.04);
+    }
+    .nav{
+      max-width:1100px;
+      margin:0 auto;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 20px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:var(--accent);
+    }
+.brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: contain; /* keeps entire logo visible */
+  background: white;   /* optional if logo has transparency */
+  padding: 4px;
+}
+    
+    .brand h1{font-size:1.05rem;margin:0;font-weight:700;letter-spacing:0.2px}
+    nav a{color:#234; text-decoration:none; font-weight:600; margin-left:18px; font-size:0.95rem}
+    .nav-links{display:flex;align-items:center}
+
+    .hero{
+      max-width:1200px;
+      margin:28px auto;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+      padding:28px 20px;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.82));
+      border-radius:14px;
+      padding:32px;
+      box-shadow: 0 8px 30px rgba(28,64,20,0.06);
+      position:relative;
+    }
+    .kicker{display:inline-block;background:var(--accent-2);color:white; padding:6px 10px;border-radius:6px;font-size:0.8rem;font-weight:700;margin-bottom:14px}
+    .hero-card h2{font-size:1.8rem;margin:6px 0 8px;color:var(--accent)}
+    .hero-card p{color:var(--muted);line-height:1.6;margin-bottom:18px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:9px;
+      font-weight:700;border:none;cursor:pointer;text-decoration:none;
+    }
+    .btn-primary{background:var(--accent); color:white; box-shadow: 0 6px 18px rgba(46,125,50,0.15)}
+    .btn-outline{background:transparent;border:1px solid #e6efe6;color:var(--accent);}
+
+    .info{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      font-size:0.95rem;
+    }
+    .info .row{display:flex;gap:12px;align-items:center}
+    .chip{
+      background:var(--card);
+      padding:10px 12px;border-radius:10px;
+      box-shadow: 0 6px 18px rgba(16,66,16,0.03);
+      display:flex;gap:12px;align-items:center;font-weight:600
+    }
+    .chip .ico{font-size:20px;color:var(--accent)}
+
+    .section{max-width:1100px;margin:28px auto;padding:18px 20px}
+    .section h3{color:var(--accent);font-size:1.15rem;margin-bottom:12px;font-weight:700}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{
+      background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(16,66,16,0.04);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .card:hover{transform:translateY(-6px); box-shadow:0 12px 30px rgba(16,66,16,0.08)}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+    .card p{margin:0;color:#3a3a3a;font-weight:600}
+
+    .map-contact{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:20px;
+      align-items:start;
+      margin:24px auto;
+      max-width:1100px;
+      padding:0 20px 40px;
+    }
+    .map-wrap{min-height:320px;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(16,66,16,0.06)}
+    .contact-card{
+      background: linear-gradient(180deg,#ffffff, rgba(255,255,255,0.95));
+      border-radius:12px;padding:20px;box-shadow:0 8px 24px rgba(16,66,16,0.06);
+      position:relative;
+    }
+    .contact-card h4{margin:0 0 8px;color:var(--accent)}
+    .contact-card p{color:var(--muted);margin:6px 0}
+    .contact-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+    .contact-item{display:flex;gap:10px;align-items:center}
+    .contact-item .icon{background:var(--glass);padding:8px;border-radius:8px;font-size:18px;color:var(--accent)}
+
+    .wa-section{
+      max-width:1100px;margin:20px auto 80px;padding:24px 20px;border-radius:12px;
+      background: linear-gradient(180deg, rgba(38,166,76,0.06), rgba(255,255,255,0.4));
+      display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:center;
+    }
+    .wa-left h3{margin:0 0 8px;color:var(--accent)}
+    .wa-left p{color:var(--muted);margin-bottom:14px}
+    .wa-form{display:flex;flex-direction:column;gap:10px}
+    .input, textarea{
+      border:1px solid rgba(34,34,34,0.06);padding:12px 14px;border-radius:10px;font-size:0.95rem;
+      background:white;outline:none;
+    }
+    .row{display:flex;gap:10px}
+    .row .input{flex:1}
+    .btn-wa{
+      background: linear-gradient(90deg, #25D366, #1DA851); color:white; font-weight:700;
+      padding:12px 14px;border-radius:10px;border:none;cursor:pointer;
+      display:inline-flex;align-items:center;gap:10px;
+    }
+    .note{font-size:0.88rem;color:var(--muted);margin-top:8px}
+
+    footer{
+      margin-top:40px;background:#122210;color:#dbe7d5;padding:18px 20px;text-align:center;font-size:0.95rem;
+    }
+
+    .whatsapp-float{
+      position:fixed;right:22px;bottom:22px;background:linear-gradient(90deg,#25D366,#1DA851);
+      color:white;padding:14px;border-radius:999px;box-shadow:0 10px 30px rgba(13,83,28,0.2);
+      z-index:1200;display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;
+    }
+    .whatsapp-float .ri{font-size:20px}
+
+    @media (max-width:1020px){
+      .hero{grid-template-columns:1fr}
+      .map-contact{grid-template-columns:1fr}
+      .wa-section{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      nav a{display:none}
+      .brand h1{font-size:0.98rem}
+      .hero-card{padding:20px}
+      .wa-form .row{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#">
+      <img src="Ultratech.png" alt="Aggarwal Khad Store Logo" />
+  <div>
+        <h1>Aggarwal Khad Store</h1>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:2px">Main Bazaar, Saila Khurd, Garhshankar</div>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <nav aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#map">Location</a>
+        <a href="#contact">Contact</a>
+        <a href="#whatsapp">WhatsApp</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-card">
+    <span class="kicker">Trusted Since 1995</span>
+    <h2>Aggarwal Khad Store</h2>
+    <p>Ultratech Cement, Iron Bars, White Cement & Construction Materials. Reliable products for all your construction needs.</p>
+
+    <div class="hero-actions" style="margin-top:16px">
+      <a class="btn btn-primary" href="#products"><i class="ri-store-line"></i> View Products</a>
+      <a class="btn btn-outline" href="#map"><i class="ri-map-pin-line"></i> Find Us on Map</a>
+    </div>
+
+    <div style="margin-top:18px" class="info">
+      <div class="row">
+        <div class="chip"><span class="ico">📞</span> WhatsApp: <strong style="margin-left:8px">9888323223</strong></div>
+      </div>
+      <div class="row">
+        <div class="chip"><span class="ico">📍</span> Main Bazaar, Saila Khurd, Tehsil Garhshanker, Punjab 144529</div>
+      </div>
+    </div>
+  </div>
+
+  <aside style="display:flex;flex-direction:column;gap:12px">
+    <div class="chip" style="padding:18px;border-radius:12px">
+      <div style="font-size:0.95rem; color:var(--accent); font-weight:800">Open Today</div>
+      <div style="font-size:0.92rem;color:var(--muted)">Mon - Sat · 7:00 AM – 7:00 PM<br>Sun · 7:00 AM – 6:00 PM</div>
+    </div>
+
+    <div class="chip" style="padding:18px;border-radius:12px">
+      <div style="font-size:0.95rem;color:var(--accent);font-weight:800">Popular</div>
+      <div style="font-size:0.92rem;color:var(--muted)">Ultratech Cement, Iron Bars, White Cement, Sand, Gravel</div>
+    </div>
+  </aside>
+</section>
+
+<section id="products" class="section">
+  <h3>Products & Supplies</h3>
+  <p style="max-width:920px;margin:0 auto 18px;color:var(--muted);text-align:center">
+    We supply a wide range of construction materials — cement, iron bars, sand, gravel, and white cement. Contact us on WhatsApp for bulk prices.
+  </p>
+
+  <div class="cards">
+    <article class="card">
+      <img src="UCement.avif" alt="Cement">
+      <p>Ultratech Cement — 50kg Bags & Bulk Supply</p>
+    </article>
+
+    <article class="card">
+      <img src="TNT.png" alt="Iron Bars">
+      <p>Iron Bars & Steel Rods — TMT 8mm-32mm</p>
+    </article>
+
+    <article class="card">
+      <img src="whitecement.jpg" alt="White Cement">
+      <p>White Cement & Premium Materials</p>
+    </article>
+
+    <article class="card">
+      <img src="Gravel.jpg" alt="Sand & Gravel">
+      <p>Sand, Gravel & Construction Aggregates</p>
+    </article>
+  </div>
+</section>
+
+<section id="map" class="map-contact">
+  <div class="map-wrap">
+    <iframe
+      title="Aggarwal Khad Store location"
+      src="https://www.google.com/maps?q=31.294972,76.074972&z=17&output=embed"
+      width="100%" height="100%" style="border:0;min-height:320px;" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+
+  <aside class="contact-card" id="contact">
+    <h4>Contact & Opening Hours</h4>
+    <p style="margin-top:6px;color:var(--muted)">Message us on WhatsApp for price lists, availability, and bulk orders.</p>
+
+    <div class="contact-list">
+      <div class="contact-item">
+        <div class="icon">📞</div>
+        <div><strong>WhatsApp</strong><div style="color:var(--muted)">+91 98883 23223</div></div>
+      </div>
+
+      <div class="contact-item">
+        <div class="icon">📍</div>
+        <div><strong>Address</strong><div style="color:var(--muted)">Main Bazaar, Saila Khurd, Teh. Garhshanker, Punjab 144529</div></div>
+      </div>
+
+      <div class="contact-item">
+        <div class="icon">⏰</div>
+        <div><strong>Hours</strong><div style="color:var(--muted)">Mon–Sat: 7:00 AM – 7:00 PM<br>Sun: 7:00 AM – 6:00 PM</div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:10px">
+      <a class="btn btn-primary" href="https://wa.me/919888323223?text=Hi%20Aggarwal%20Khad%20Store%2C%20please%20share%20today's%20price%20list." target="_blank">
+        <i class="ri-whatsapp-line"></i> Message on WhatsApp
+      </a>
+      <a class="btn btn-outline" href="#whatsapp">Quick Inquiry</a>
+    </div>
+  </aside>
+</section>
+
+<section id="whatsapp" class="wa-section">
+  <div class="wa-left">
+    <h3>Quick WhatsApp Inquiry</h3>
+    <p>Fill details below and we'll open WhatsApp with your message ready to send. Use this for price checks, bulk orders, and delivery queries.</p>
+
+    <form class="wa-form" id="waForm" onsubmit="handleSubmit(event)">
+      <div class="row">
+        <input class="input" id="name" name="name" placeholder="Your name" required>
+        <input class="input" id="phone" name="phone" placeholder="Phone (with country code or local)" required>
+      </div>
+
+      <textarea id="message" class="input" rows="4" placeholder="Write your message / request (e.g., 50 bags cement)"></textarea>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <button type="submit" class="btn-wa">
+          <i class="ri-whatsapp-line"></i> Open WhatsApp
+        </button>
+        <div style="margin-left:8px;font-size:0.9rem;color:var(--muted)">We will prefill your message — you can edit before sending.</div>
+      </div>
+
+      <div class="note">WhatsApp number used: <strong>+91 98883 23223</strong></div>
+    </form>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+    <div style="background:linear-gradient(180deg,white, #f7fff7);padding:14px;border-radius:12px;box-shadow:0 8px 24px rgba(16,66,16,0.04);min-width:260px">
+      <strong style="color:var(--accent)">Why message on WhatsApp?</strong>
+      <ul style="color:var(--muted);margin-top:8px;line-height:1.6;padding-left:18px">
+        <li>Quick price confirmation</li>
+        <li>Bulk order & delivery scheduling</li>
+        <li>Invoice & payment details</li>
+      </ul>
+    </div>
+
+    <div style="background:#fff;padding:12px;border-radius:12px;box-shadow:0 8px 24px rgba(16,66,16,0.04);min-width:260px">
+      <strong style="color:var(--accent)">WhatsApp Tip</strong>
+      <p style="margin:8px 0 0;color:var(--muted)">Mention quantity and preferred pickup/delivery date for a faster reply.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; <strong>Aggarwal Khad Store</strong> — Main Bazaar, Saila Khurd, Garhshankar · All rights reserved · <span style="opacity:0.9">2025</span>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/919888323223?text=Hi%20Aggarwal%20Khad%20Store%2C%20I%20would%20like%20to%20inquire%20about%20your%20products." target="_blank" aria-label="Chat on WhatsApp">
+  <i class="ri-whatsapp-line" style="font-size:20px"></i> Chat
+</a>
+
+<script>
+  function handleSubmit(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const msg = document.getElementById('message').value.trim();
+    const storeNumber = '919888323223';
+    let text = `Hello Aggarwal Khad Store,%0A`;
+    if(name) text += `Name: ${name}%0A`;
+    if(phone) text += `Phone: ${phone}%0A`;
+    if(msg) text += `%0AMessage: ${encodeURIComponent(msg)}%0A`;
+    text += `%0APlease share today's price list and availability.`;
+    window.open(`https://wa.me/${storeNumber}?text=${text}`, '_blank');
+  }
+</script>
+
+</body>
+</html>
